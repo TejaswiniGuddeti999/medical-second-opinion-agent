@@ -58,7 +58,7 @@ Patient Case (symptoms, labs, meds)
 
 ## Evaluation
 
-Validated on 13 rheumatology cases across 10 distinct conditions, manually graded against ACR/EULAR classification criteria and published diagnostic patterns.
+Tested on 14 rheumatology cases, manually graded against ACR/EULAR classification criteria and published diagnostic patterns.
 
 ### Results
 
@@ -77,20 +77,21 @@ Validated on 13 rheumatology cases across 10 distinct conditions, manually grade
 | Ankylosing Spondylitis | Moderate | Ankylosing Spondylitis | AS (75%) | Yes |
 | GPA Vasculitis | Hard | Granulomatosis with Polyangiitis | GPA (85%) | Yes - correctly used PR3-ANCA specificity |
 | Scleroderma | Moderate | Systemic Sclerosis | Limited SSc / CREST (80%) | Yes |
+| Drug-Induced Lupus | Hard | Drug-Induced Lupus Erythematosus | None - the run crashed | No |
 
-**13/13 correct (100% on this initial validation set)**
+**13/14 correct (93%).** The drug-induced lupus case crashed before giving a diagnosis: the synthesis step was missing the Research Agent's output ([saved result](tests/eval_results/DRUG_INDUCED_LUPUS_001.json)).
 
 ### Summary metrics
 
 | Metric | Value |
 |---|---|
-| Total cases | 13 |
-| Accuracy | 100% (13/13) |
+| Total cases | 14 |
+| Accuracy | 93% (13/14, one crash) |
 | Mean latency | ~30-50s per case |
 | Estimated cost | ~$0.07-0.09 per case (GPT-4o) |
 | Dominant cost driver | Relevance scoring (~15 parallel LLM calls per case) |
 
-> **Note:** 13 cases is not a statistically robust sample. This is an initial validation set. The system has not been validated on rare presentations, paediatric cases, or non-English clinical notes.
+> **Note:** 14 cases is not a statistically robust sample. This is an initial validation set. The system has not been validated on rare presentations, paediatric cases, or non-English clinical notes.
 
 ---
 
