@@ -173,7 +173,7 @@ pip install -r requirements.txt
 
 # Set environment variables
 cp .env.example .env
-# Add OPENAI_API_KEY, NCBI_API_KEY, DATABASE_URL
+# Add GROQ_API_KEY, OPENAI_API_KEY, NCBI_API_KEY, DATABASE_URL
 
 # Start backend
 uvicorn app.main:app --reload
